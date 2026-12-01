@@ -1,0 +1,6 @@
+{
+  "name": "Natural Focus Dental, Esthetics & Wellness",
+  "description": "Natural Focus brings dental, airway, esthetic, and wellness care together to support your health, function, and natural confidence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

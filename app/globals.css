@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@source "../src";
+@source "../app";
+
+@layer base {
+  :root {
+    --font-serif: "Lora", Georgia, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-subheading: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --brand-evergreen: #0e3c2c;
+    --brand-forest: #283618;
+    --brand-olive: #606c38;
+    --brand-ivory: #fefae0;
+    --brand-sand: #dda15e;
+    --brand-copper: #bc6c25;
+    --bg-white: #faf7ef;
+    --bg-offwhite: #faf7ef;
+    --bg-ivory: #fefae0;
+    --ink-charcoal: #283618;
+    --ink-muted: #535e3e;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--brand-ivory);
+    color: var(--brand-forest);
+    overflow-x: clip;
+  }
+
+  body,
+  p {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 500;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.font-subheading {
+  font-family: var(--font-subheading);
+}
+
+@keyframes gentle-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.055) translate3d(-0.9%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-sanctuary-reel {
+  animation: gentle-ken-burns 28s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes samaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(14, 60, 44, 0.34);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(14, 60, 44, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 60, 44, 0);
+  }
+}
+
+@layer components {
+  .btn-sama-pulse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0e3c2c;
+    color: #fefae0;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(221, 161, 94, 0.28);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    animation: samaPulse 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    transition:
+      background 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-sama-pulse:hover {
+    background: #283618;
+    color: #ffffff;
+    border-color: #dda15e;
+    transform: translateY(-1px);
+  }
+
+  .btn-sama-pulse:focus-visible {
+    outline: 2px solid #dda15e;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sanctuary-reel,
+  .btn-sama-pulse {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
