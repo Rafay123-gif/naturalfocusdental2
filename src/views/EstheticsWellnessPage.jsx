@@ -29,7 +29,7 @@ const MODALITY_CARDS = [
     title: "TMJ & Jaw Muscle Relief",
     description: "Restorative facial and masticatory muscle support easing tension, clenching fatigue, and lower-facial strain alongside coordinated airway and bite care.",
     image: "https://naturalfocus.health/wp-content/uploads/2026/09/ChatGPT-Image-Sep-13-2026-12_46_33-PM.png",
-    to: "https://naturalfocus.health/facial-aging-definition/"
+    to: "/tmj-jaw-muscle-recovery"
   },
   {
     number: "03",
@@ -45,28 +45,28 @@ const MODALITY_CARDS = [
     title: "Body Toning & Functional Muscle Activation",
     description: "Non-invasive muscular strengthening and cellular wellness support built to sustain posture, physical resilience, and confident everyday movement.",
     image: "https://naturalfocus.health/wp-content/uploads/2026/09/ChatGPT-Image-Sep-13-2026-12_49_43-PM.png",
-    to: "https://naturalfocus.health/body-strength-contour/"
+    to: "/body-toning-activation"
   }
 ];
 const CONNECTED_PATHWAYS = [
   {
     title: "Airway, Sleep & TMJ",
     button: "EXPLORE AIRWAY CARE",
-    to: "/contact",
+    to: "/sleep-tmj",
     image: "https://naturalfocus.health/wp-content/uploads/2026/06/NaturalFocus-GREETING-9532.jpg",
     imageClass: "object-center"
   },
   {
     title: "Biologic & Functional Dentistry",
     button: "EXPLORE DENTAL CARE",
-    to: "https://naturalfocus.health/treatment/",
+    to: "/dental",
     image: "https://naturalfocus.health/wp-content/uploads/2026/06/NaturalFocus-MISC-9435-682x1024-1.jpg",
     imageClass: "object-top"
   },
   {
     title: "Whole-Body Wellness",
     button: "EXPLORE WELLNESS",
-    to: "/contact",
+    to: "/services",
     image: "https://naturalfocus.health/wp-content/uploads/2026/06/NaturalFocus-MISC-9329-1024x682-1.jpg",
     imageClass: "object-center"
   }
@@ -83,7 +83,7 @@ const EstheticsWellnessPage = () => {
     backgroundImage="https://naturalfocus.health/wp-content/uploads/2026/09/EW-hero.png"
     imageClassName="object-center"
   >
-        <AppLink to="https://naturalfocus.health/quiz/" className="btn-sama-pulse">
+        <AppLink to="/contact" className="btn-sama-pulse">
           Take the Wellness Assessment
         </AppLink>
         <AppLink to={FLEXBOOK_URL} className="btn-sama-pulse">
@@ -108,6 +108,8 @@ const EstheticsWellnessPage = () => {
                 <img
     src="https://naturalfocus.health/wp-content/uploads/2026/06/download-2026-06-14T165056.392.png"
     alt="Jasmine — Licensed Esthetician, Laser Technician, Laser Safety Officer"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
   />
@@ -159,6 +161,8 @@ const EstheticsWellnessPage = () => {
     src={estheticsSanctuaryBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-18"
   />
@@ -195,6 +199,7 @@ const EstheticsWellnessPage = () => {
     src={card.image}
     alt={card.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
   />
@@ -243,6 +248,7 @@ const EstheticsWellnessPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/10/ChatGPT-Image-Oct-1-2026-11_34_18-AM.png"
     alt="Wellness Technology & Regenerative Skincare Library"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
   />
@@ -281,6 +287,8 @@ const EstheticsWellnessPage = () => {
     src={wellnessBotanicalBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-12"
   />
@@ -303,6 +311,7 @@ const EstheticsWellnessPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/07/winford-e1784141718517.jpg"
     alt="Winford Ko, MD — Medical Director at Natural Focus Esthetics & Wellness"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top"
   />
@@ -379,6 +388,7 @@ const EstheticsWellnessPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/06/NaturalFocus-CONSULT-9570-1024x682.jpg"
     alt="Consultation at Natural Focus Esthetics & Wellness"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center"
   />
@@ -406,6 +416,7 @@ const EstheticsWellnessPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/06/Yu-Ting-Wang-1-e1731346064568.jpg"
     alt="Yu Ting Wang, DDS — Operating Owner, Founder"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top"
   />
@@ -483,6 +494,7 @@ const EstheticsWellnessPage = () => {
     src={pathway.image}
     alt={pathway.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className={`h-full w-full object-cover ${pathway.imageClass} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
   />

@@ -115,6 +115,8 @@ const TestimonialPage = () => {
     src={LIVE_STORY_IMAGE}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-16"
   />

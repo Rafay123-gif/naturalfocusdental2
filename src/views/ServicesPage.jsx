@@ -95,6 +95,7 @@ const ServicesPage = () => {
     src={estheticsSanctuaryBg}
     alt="Integrated Smile, Skin & Sleep Sanctuary"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center"
   />
@@ -112,6 +113,8 @@ const ServicesPage = () => {
     src={biologicDentistryBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-18"
   />
@@ -141,6 +144,7 @@ const ServicesPage = () => {
     src={card.image}
     alt={card.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
   />

@@ -159,6 +159,7 @@ const BlogPostPage = ({ slug }) => {
             <img
     src={post.featuredImage}
     alt={post.title}
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center"
   />
@@ -296,6 +297,7 @@ const BlogPostPage = ({ slug }) => {
     src={rel.featuredImage}
     alt={rel.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
   />

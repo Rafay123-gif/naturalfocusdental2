@@ -144,6 +144,7 @@ const TeamProfileCard = ({ member, index }) => {
     src={member.imageUrl}
     alt={`${member.name} \u2014 ${member.role}`}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
   />
@@ -247,6 +248,7 @@ const MeetOurTeamPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/06/download-2026-06-14T160530.991.png"
     alt="Yu Ting Wang, DDS, Practice Owner"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
   />

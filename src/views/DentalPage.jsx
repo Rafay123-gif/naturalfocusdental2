@@ -48,7 +48,7 @@ const DENTAL_PILLARS = [
     title: "Children's Dentistry & Airway",
     description: "Supporting healthy teeth, nasal breathing, tongue posture, and jaw growth from infancy upward\u2014incorporating Myo Munchee\xAE, Froggymouth\xAE, and Myobrace\xAE guidance.",
     button: "EXPLORE KIDS & GROWTH",
-    to: "https://naturalfocus.health/memberships/",
+    to: "/childrens-dentistry-airway",
     image: "https://naturalfocus.health/wp-content/uploads/2026/08/pexels-photo-4982457-4982457-2048x1365.jpg"
   },
   {
@@ -64,7 +64,7 @@ const DENTAL_PILLARS = [
     title: "Oral Surgery & Healing Support",
     description: "Extractions, wisdom teeth care, and ceramic implant planning supported by autologous PRF/PRP healing matrices, ozone care, and socket bone preservation.",
     button: "HOLISTIC ORAL SURGERY",
-    to: "/conservative-restorative-dentistry",
+    to: "/oral-surgery",
     image: "https://naturalfocus.health/wp-content/uploads/2026/09/pexels-photo-6627697-6627697-scaled.jpg"
   }
 ];
@@ -80,7 +80,7 @@ const DentalPage = () => {
     backgroundImage={biologicDentistryBg}
   >
         <AppLink
-    to="https://naturalfocus.health/quiz/"
+    to="/new-patient-journey"
     className="btn-sama-pulse"
   >
           Start My Wellness Journey
@@ -142,6 +142,7 @@ const DentalPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/08/beautiful-girl-sitting-dentist-s-office-2048x1365.jpg"
     alt="Biocompatible Dental Treatment Suite"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center"
   />
@@ -159,6 +160,8 @@ const DentalPage = () => {
     src={wellnessBotanicalBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20"
   />
@@ -184,6 +187,7 @@ const DentalPage = () => {
       src={item.image}
       alt={item.title}
       loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
     />
@@ -229,6 +233,8 @@ const DentalPage = () => {
     src={biologicDentistryBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-15"
   />
@@ -244,6 +250,7 @@ const DentalPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/06/NaturalFocus-CONSULT-9570.jpg"
     alt="Doctor & Patient Consultation at Natural Focus"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center"
   />
@@ -290,12 +297,12 @@ const DentalPage = () => {
             {[
     {
       title: "Airway, Sleep & TMJ",
-      to: "/contact",
+      to: "/sleep-tmj",
       button: "EXPLORE AIRWAY CARE"
     },
     {
       title: "Face, Skin & Hair",
-      to: "https://naturalfocus.health/sleep-airway/",
+      to: "/esthetics-wellness",
       button: "EXPLORE ESTHETICS WELLNESS"
     },
     {

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { ChevronDown, Menu, Search, X, Phone, Plus, Minus, ArrowUpRight, ArrowRight } from "lucide-react";
-import { motion, useScroll, useSpring, useTransform, AnimatePresence } from "motion/react";
+import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import { AppLink, FLEXBOOK_URL, useRouter } from "./RouterContext";
 import { BotanicalBalanceMark } from "./BiologicGraphics";
 import { BLOG_POSTS } from "../data/blogPosts";
@@ -36,9 +36,9 @@ const SERVICE_MEGA_COLUMNS = [
     heading: "Sleep & TMJ",
     to: "/sleep-tmj",
     items: [
-      { label: "Kid Airway & Growth", to: "https://naturalfocus.health/airway-growth/" },
-      { label: "Sleep & Airway", to: "https://naturalfocus.health/sleep-airway/" },
-      { label: "TMJ & Orofacial Function", to: "https://naturalfocus.health/tmj-orofacial-function/" }
+      { label: "Kid Airway & Growth", to: "/childrens-dentistry-airway" },
+      { label: "Sleep & Airway", to: "/sleep-tmj" },
+      { label: "TMJ & Orofacial Function", to: "/tmj-jaw-muscle-recovery" }
     ]
   }
 ];
@@ -100,16 +100,10 @@ const SharedHeader = () => {
     setSearchOpen(false);
   }, [currentPath]);
   const { scrollY } = useScroll();
-  const rawProgress = useTransform(scrollY, [0, viewScrollRange], [0, 1]);
-  const scrollProgress = useSpring(rawProgress, {
-    stiffness: 150,
-    damping: 30,
-    mass: 0.35,
-    restDelta: 1e-3
-  });
+  const scrollProgress = useTransform(scrollY, [0, viewScrollRange], [0, 1]);
   useEffect(() => {
     return scrollProgress.on("change", (v) => {
-      const next = v >= 0.48;
+      const next = v >= 0.38;
       setScrolledPastMid((prev) => prev === next ? prev : next);
     });
   }, [scrollProgress]);
@@ -120,27 +114,6 @@ const SharedHeader = () => {
   const accentOpacity = useTransform(scrollProgress, [0.25, 0.9], [0, 1]);
   const logoWhiteOpacity = useTransform(scrollProgress, [0.22, 0.65], [1, 0]);
   const logoColorOpacity = useTransform(scrollProgress, [0.22, 0.65], [0, 1]);
-  const navLinkColor = useTransform(scrollProgress, [0.22, 0.66], ["#FEFAE0", "#283618"]);
-  const pathwayLinkColor = useTransform(scrollProgress, [0.22, 0.66], ["#FEFAE0", "#535E3E"]);
-  const activeLinkColor = useTransform(scrollProgress, [0.22, 0.66], ["#DDA15E", "#0E3C2C"]);
-  const dividerBgColor = useTransform(
-    scrollProgress,
-    [0.22, 0.66],
-    ["rgba(254, 250, 224, 0.32)", "rgba(40, 54, 24, 0.2)"]
-  );
-  const accentLineColor = useTransform(scrollProgress, [0.22, 0.66], ["#DDA15E", "#BC6C25"]);
-  const chevronColor = useTransform(scrollProgress, [0.22, 0.66], ["#DDA15E", "#606C38"]);
-  const iconButtonBg = useTransform(
-    scrollProgress,
-    [0.22, 0.66],
-    ["rgba(14, 60, 44, 0.72)", "rgba(255, 255, 255, 1)"]
-  );
-  const iconButtonBorder = useTransform(
-    scrollProgress,
-    [0.22, 0.66],
-    ["rgba(254, 250, 224, 0.35)", "rgba(40, 54, 24, 0.18)"]
-  );
-  const iconButtonText = useTransform(scrollProgress, [0.22, 0.66], ["#FEFAE0", "#283618"]);
   useEffect(() => {
     return () => {
       if (hoverCloseTimer.current !== null) {
@@ -176,9 +149,9 @@ const SharedHeader = () => {
       setHeaderHovered(false);
     }, 90);
   };
-  const filteredSearch = SEARCH_ENTRIES.filter(
+  const filteredSearch = searchOpen ? SEARCH_ENTRIES.filter(
     (entry) => entry.title.toLowerCase().includes(query.toLowerCase())
-  );
+  ) : [];
   const isForcedWhite = mobileOpen || servicesOpen;
   const isSolid = scrolledPastMid || isForcedWhite;
   const showLowerNav = headerHovered || servicesOpen;
@@ -193,7 +166,7 @@ const SharedHeader = () => {
         setHeaderHovered(false);
       }
     }}
-    className="fixed top-0 left-0 right-0 z-40"
+    className="fixed top-0 left-0 right-0 z-40 transform-gpu"
   >
         {
     /* Soft forest gradient over hero before scroll */
@@ -268,31 +241,22 @@ const SharedHeader = () => {
     ].includes(currentPath);
     const isActive = currentPath === tab.to || tab.to === "/dental" && isDentalSub || tab.to === "/esthetics-wellness" && isEstheticsSub;
     return <React.Fragment key={tab.label}>
-                    {idx > 0 && <motion.span
+                    {idx > 0 && <span
       aria-hidden="true"
-      style={{
-        backgroundColor: isForcedWhite ? "rgba(40, 54, 24, 0.2)" : dividerBgColor
-      }}
-      className="h-3 w-px"
+      className={`h-3 w-px transition-colors duration-300 ${isSolid ? "bg-[#283618]/20" : "bg-[#FEFAE0]/32"}`}
     />}
                     <AppLink
       to={tab.to}
       className={`relative py-1 whitespace-nowrap shrink-0 ${isActive ? "font-semibold" : ""}`}
     >
-                      <motion.span
-      style={{
-        color: isForcedWhite ? isActive ? "#0E3C2C" : "#535E3E" : isActive ? activeLinkColor : pathwayLinkColor
-      }}
-      className="transition-opacity duration-200 hover:opacity-75"
+                      <span
+      className={`transition-colors duration-300 hover:opacity-75 ${isSolid ? (isActive ? "text-[#0E3C2C]" : "text-[#535E3E]") : (isActive ? "text-[#DDA15E]" : "text-[#FEFAE0]")}`}
     >
                         {tab.label}
-                      </motion.span>
+                      </span>
                       {isActive && <motion.span
       layoutId="topUtilityActive"
-      style={{
-        backgroundColor: isForcedWhite ? "#BC6C25" : accentLineColor
-      }}
-      className="absolute inset-x-0 -bottom-0.5 h-[2px]"
+      className={`absolute inset-x-0 -bottom-0.5 h-[2px] transition-colors duration-300 ${isSolid ? "bg-[#BC6C25]" : "bg-[#DDA15E]"}`}
     />}
                     </AppLink>
                   </React.Fragment>;
@@ -335,34 +299,24 @@ const SharedHeader = () => {
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#DDA15E]" aria-hidden="true" />
               </AppLink>
 
-              <motion.button
+              <button
     type="button"
     aria-label="Search site"
     onClick={() => setSearchOpen(true)}
-    style={{
-      backgroundColor: isForcedWhite ? "#FFFFFF" : iconButtonBg,
-      borderColor: isForcedWhite ? "rgba(40, 54, 24, 0.18)" : iconButtonBorder,
-      color: isForcedWhite ? "#283618" : iconButtonText
-    }}
-    className="inline-flex h-9 w-9 items-center justify-center rounded-sm border cursor-pointer hover:opacity-80 transition-opacity duration-200"
+    className={`inline-flex h-9 w-9 items-center justify-center rounded-sm border cursor-pointer hover:opacity-80 transition-all duration-300 ${isSolid ? "bg-white border-[#283618]/18 text-[#283618]" : "bg-[#0E3C2C]/72 border-[#FEFAE0]/35 text-[#FEFAE0]"}`}
   >
                 <Search className="h-3.5 w-3.5" aria-hidden="true" />
-              </motion.button>
+              </button>
 
-              <motion.button
+              <button
     type="button"
     aria-label={mobileOpen ? "Close menu" : "Open menu"}
     aria-expanded={mobileOpen}
     onClick={() => setMobileOpen((p) => !p)}
-    style={{
-      backgroundColor: isForcedWhite ? "#FFFFFF" : iconButtonBg,
-      borderColor: isForcedWhite ? "rgba(40, 54, 24, 0.18)" : iconButtonBorder,
-      color: isForcedWhite ? "#283618" : iconButtonText
-    }}
-    className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-sm border cursor-pointer hover:opacity-80 transition-opacity duration-200"
+    className={`inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-sm border cursor-pointer hover:opacity-80 transition-all duration-300 ${isSolid ? "bg-white border-[#283618]/18 text-[#283618]" : "bg-[#0E3C2C]/72 border-[#FEFAE0]/35 text-[#FEFAE0]"}`}
   >
                 {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-              </motion.button>
+              </button>
             </div>
           </div>
         </div>
@@ -417,30 +371,21 @@ const SharedHeader = () => {
         onClick={() => setServicesOpen(false)}
         className={`group relative inline-flex items-center gap-1 py-1 whitespace-nowrap shrink-0 ${isActive ? "font-semibold" : ""}`}
       >
-                            <motion.span
-        style={{
-          color: isForcedWhite ? isActive ? "#0E3C2C" : "#283618" : isActive ? activeLinkColor : navLinkColor
-        }}
-        className="transition-opacity duration-200 group-hover:opacity-75"
+                            <span
+        className={`transition-colors duration-300 group-hover:opacity-75 ${isSolid ? (isActive ? "text-[#0E3C2C]" : "text-[#283618]") : (isActive ? "text-[#DDA15E]" : "text-[#FEFAE0]")}`}
       >
                               {item.label}
-                            </motion.span>
-                            <motion.span
-        style={{
-          color: isForcedWhite ? "#606C38" : chevronColor
-        }}
-        className="inline-flex"
+                            </span>
+                            <span
+        className={`inline-flex transition-colors duration-300 ${isSolid ? "text-[#606C38]" : "text-[#DDA15E]"}`}
       >
                               <ChevronDown
         className={`h-3 w-3 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${servicesOpen ? "rotate-180" : ""}`}
         aria-hidden="true"
       />
-                            </motion.span>
-                            <motion.span
-        style={{
-          backgroundColor: isForcedWhite ? "#BC6C25" : accentLineColor
-        }}
-        className={`absolute inset-x-0 -bottom-0.5 h-[2px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] origin-center ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
+                            </span>
+                            <span
+        className={`absolute inset-x-0 -bottom-0.5 h-[2px] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] origin-center ${isSolid ? "bg-[#BC6C25]" : "bg-[#DDA15E]"} ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
       />
                           </AppLink>
                         </div>;
@@ -451,19 +396,13 @@ const SharedHeader = () => {
       onMouseEnter={() => setServicesOpen(false)}
       className={`group relative py-1 whitespace-nowrap shrink-0 ${isActive ? "font-semibold" : ""}`}
     >
-                        <motion.span
-      style={{
-        color: isForcedWhite ? isActive ? "#0E3C2C" : "#283618" : isActive ? activeLinkColor : navLinkColor
-      }}
-      className="transition-opacity duration-200 group-hover:opacity-75"
+                        <span
+      className={`transition-colors duration-300 group-hover:opacity-75 ${isSolid ? (isActive ? "text-[#0E3C2C]" : "text-[#283618]") : (isActive ? "text-[#DDA15E]" : "text-[#FEFAE0]")}`}
     >
                           {item.label}
-                        </motion.span>
-                        <motion.span
-      style={{
-        backgroundColor: isForcedWhite ? "#BC6C25" : accentLineColor
-      }}
-      className={`absolute inset-x-0 -bottom-0.5 h-[2px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] origin-center ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
+                        </span>
+                        <span
+      className={`absolute inset-x-0 -bottom-0.5 h-[2px] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] origin-center ${isSolid ? "bg-[#BC6C25]" : "bg-[#DDA15E]"} ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
     />
                       </AppLink>;
   })}
@@ -723,6 +662,8 @@ const SharedFooter = () => {
                 <img
     src={NATURAL_FOCUS_LOGO}
     alt="Natural Focus Dental, Esthetics & Wellness"
+    loading="lazy"
+    decoding="async"
     className="h-12 w-auto object-contain"
   />
               </AppLink>
@@ -787,7 +728,7 @@ const SharedFooter = () => {
                   </AppLink>
                 </li>
                 <li>
-                  <AppLink to="https://naturalfocus.health/before-and-after/" className="hover:text-[#0E3C2C] transition-colors">
+                  <AppLink to="/smile-gallery" className="hover:text-[#0E3C2C] transition-colors">
                     Before and After Gallery
                   </AppLink>
                 </li>
@@ -814,7 +755,7 @@ const SharedFooter = () => {
                   </AppLink>
                 </li>
                 <li>
-                  <AppLink to="https://naturalfocus.health/memberships/" className="hover:text-[#0E3C2C] transition-colors">
+                  <AppLink to="/new-patient-journey" className="hover:text-[#0E3C2C] transition-colors">
                     Memberships
                   </AppLink>
                 </li>
@@ -961,17 +902,19 @@ const SamaHero = ({
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
-    className="absolute inset-0 bg-[#0E3C2C]"
+    className="absolute inset-0 bg-[#0E3C2C] transform-gpu"
   >
           <img
     src={backgroundImage}
     alt=""
     aria-hidden="true"
+    decoding="async"
     className={`absolute inset-0 h-full w-full object-cover scale-105 opacity-30 ${isFullLeftBg ? "object-left" : "object-center"}`}
   />
           <img
     src={backgroundImage}
     alt={title}
+    decoding="async"
     className={`relative h-full object-contain ${isFullLeftBg ? "w-full md:w-auto object-left md:[mask-image:linear-gradient(to_right,black_76%,transparent_100%)]" : "w-full object-center"}`}
   />
         </motion.div> : <motion.div
@@ -985,6 +928,7 @@ const SamaHero = ({
               <img
     src={backgroundImage}
     alt={title}
+    decoding="async"
     referrerPolicy="no-referrer"
     className={`h-full w-full object-cover ${imageClassName}`}
   />
@@ -1012,6 +956,7 @@ const SamaHero = ({
                 <img
     src={backgroundImage}
     alt={title}
+    decoding="async"
     className="block w-full aspect-[4/3] lg:aspect-[5/4] object-cover object-center"
   />
               </div>
@@ -1071,6 +1016,7 @@ const FiveBadgeStrip = () => <div className="flex w-full items-center justify-ce
   src="/assets/aistudio/image_5b617085.png"
   alt="DFW child MOM APPROVED 2025 Yu Ting Wang DDS, SMART Safe Mercury Amalgam Removal Technique IAOMT, HDA Holistic Dental Association, FRISCO Serving Frisco Families Since 2017, DFW child MOM APPROVED 2025 Yi Chen DMD"
   loading="lazy"
+  decoding="async"
   className="w-full max-w-[1280px] h-auto object-contain block mix-blend-multiply"
 />
   </div>;

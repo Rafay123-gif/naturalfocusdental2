@@ -84,6 +84,8 @@ const BlogPage = () => {
               <img
     src={leadPost.featuredImage}
     alt={leadPost.title}
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
   />
@@ -136,6 +138,8 @@ const BlogPage = () => {
     src={wellnessBotanicalBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-15"
   />
@@ -243,6 +247,7 @@ const BlogPage = () => {
     src={post.featuredImage}
     alt={post.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
   />

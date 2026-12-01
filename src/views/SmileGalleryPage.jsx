@@ -295,6 +295,7 @@ const SmileGalleryPage = () => {
     src={card.image}
     alt={`${card.title}${card.subtitle ? ` \u2014 ${card.subtitle}` : ""}`}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-600 ease-out group-hover:scale-[1.03]"
   />
@@ -440,6 +441,7 @@ const SmileGalleryPage = () => {
                 <img
     src={activeCard.image}
     alt={activeCard.title}
+    decoding="async"
     referrerPolicy="no-referrer"
     className="max-h-[62vh] w-full object-contain"
   />

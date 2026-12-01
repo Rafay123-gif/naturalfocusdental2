@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { AppLink, FLEXBOOK_URL } from "../components/RouterContext";
 import { FiveBadgeStrip, SamaHero } from "../components/SiteChrome";
@@ -23,7 +23,9 @@ const HomePage = () => {
   const [stickyTops, setStickyTops] = useState([76, 76, 76, 76]);
   const [slideStart, setSlideStart] = useState(0);
   const [slideDir, setSlideDir] = useState(1);
+  const [hasSlid, setHasSlid] = useState(false);
   const videoShowcaseRef = useRef(null);
+  const videoRef = useRef(null);
   const pillar1Ref = useRef(null);
   const pillar2Ref = useRef(null);
   const pillar3Ref = useRef(null);
@@ -32,12 +34,11 @@ const HomePage = () => {
     target: videoShowcaseRef,
     offset: ["start 94%", "center 60%"]
   });
-  const videoSpring = useSpring(videoEnter, { stiffness: 220, damping: 32, mass: 0.35, restDelta: 1e-3 });
-  const videoScale = useTransform(videoSpring, [0, 1], [0.9, 1]);
-  const videoY = useTransform(videoSpring, [0, 1], [24, 0]);
-  const videoOpacity = useTransform(videoSpring, [0, 0.35, 1], [0.7, 0.94, 1]);
-  const videoGlowOpacity = useTransform(videoSpring, [0, 0.7, 1], [0.1, 0.75, 0.95]);
-  const videoGlowScale = useTransform(videoSpring, [0, 1], [0.92, 1.02]);
+  const videoScale = useTransform(videoEnter, [0, 1], [0.9, 1]);
+  const videoY = useTransform(videoEnter, [0, 1], [24, 0]);
+  const videoOpacity = useTransform(videoEnter, [0, 0.35, 1], [0.7, 0.94, 1]);
+  const videoGlowOpacity = useTransform(videoEnter, [0, 0.7, 1], [0.1, 0.75, 0.95]);
+  const videoGlowScale = useTransform(videoEnter, [0, 1], [0.92, 1.02]);
   useEffect(() => {
     const computeStickyTops = () => {
       const vh = window.innerHeight;
@@ -73,12 +74,33 @@ const HomePage = () => {
       ro.disconnect();
     };
   }, []);
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          if (vid.paused) {
+            vid.play().catch(() => {});
+          }
+        } else if (!vid.paused) {
+          vid.pause();
+        }
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(vid);
+    return () => io.disconnect();
+  }, []);
   const totalPosts = BLOG_POSTS.length;
   const maxStart = Math.max(0, totalPosts - cardsPerView);
   useEffect(() => {
     setSlideStart((prev) => Math.min(prev, maxStart));
   }, [maxStart]);
   const handlePrevPosts = () => {
+    setHasSlid(true);
     setSlideDir(-1);
     setSlideStart((prev) => {
       if (prev === 0) return maxStart;
@@ -86,6 +108,7 @@ const HomePage = () => {
     });
   };
   const handleNextPosts = () => {
+    setHasSlid(true);
     setSlideDir(1);
     setSlideStart((prev) => {
       if (prev >= maxStart) return 0;
@@ -114,7 +137,7 @@ const HomePage = () => {
           Book My Visit
         </AppLink>
         <AppLink
-    to="https://naturalfocus.health/quiz/"
+    to="/new-patient-journey"
     className="btn-sama-pulse"
   >
           Where Should I Start?
@@ -175,7 +198,7 @@ const HomePage = () => {
             </p>
             <div className="pt-3">
               <AppLink
-    to="https://naturalfocus.health/treatment/"
+    to="/services"
     className="btn-sama-pulse"
   >
                 EXPLORE NATURAL FOCUS
@@ -194,11 +217,13 @@ const HomePage = () => {
     className="relative z-10 w-full overflow-hidden rounded-2xl md:rounded-3xl bg-[#FEFAE0] shadow-[0_28px_72px_-12px_rgba(14,60,44,0.22)] will-change-transform origin-center"
   >
               <video
+    ref={videoRef}
     src="https://naturalfocus.health/wp-content/uploads/2026/06/NATURAL-FOCUS-HP-C2P.mp4"
     autoPlay
     muted
     loop
     playsInline
+    preload="metadata"
     controls
     className="w-full aspect-video object-cover block rounded-2xl md:rounded-3xl"
   />
@@ -217,12 +242,13 @@ const HomePage = () => {
         <section
     ref={pillar1Ref}
     style={isDesktopSticky ? { top: stickyTops[0] } : void 0}
-    className="md:sticky z-[11] relative overflow-clip bg-[#FEFAE0] py-20 md:py-28"
+    className="md:sticky z-[11] relative overflow-clip md:transform-gpu bg-[#FEFAE0] py-20 md:py-28"
   >
           <img
     src={biologicDentistryBg}
     alt=""
     aria-hidden="true"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
   />
@@ -275,7 +301,7 @@ const HomePage = () => {
       title: "PRF / PRP-Assisted Oral Surgery",
       subtitle: "Metal-Free Implants \u2022 Natural Growth Factors \u2022 Accelerated Cellular Healing",
       button: "ORAL SURGERY",
-      to: "https://naturalfocus.health/prf-prp-assisted-oral-surgery/",
+      to: "/oral-surgery",
       image: "https://naturalfocus.health/wp-content/uploads/2026/09/pexels-photo-6627697-6627697-scaled.jpg"
     }
   ].map((card, idx) => <ScrollPopCard
@@ -288,6 +314,7 @@ const HomePage = () => {
     src={card.image}
     alt={card.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
   />
@@ -322,12 +349,13 @@ const HomePage = () => {
         <section
     ref={pillar2Ref}
     style={isDesktopSticky ? { top: stickyTops[1] } : void 0}
-    className="md:sticky z-[12] relative overflow-clip bg-[#0E3C2C] text-[#FEFAE0] py-20 md:py-28 md:rounded-t-2xl md:shadow-[0_-22px_50px_rgba(14,60,44,0.3)]"
+    className="md:sticky z-[12] relative overflow-clip md:transform-gpu bg-[#0E3C2C] text-[#FEFAE0] py-20 md:py-28 md:rounded-t-2xl md:shadow-[0_-22px_50px_rgba(14,60,44,0.3)]"
   >
           <img
     src={airwaySleepBg}
     alt=""
     aria-hidden="true"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
   />
@@ -366,21 +394,21 @@ const HomePage = () => {
       title: "Myofunctional & Growth Programs",
       subtitle: "FroggyMouth Support \u2022 Healthy Swallowing \u2022 Nasal Breathing Habit Correction \u2022 Guided Facial Growth",
       button: "GROWTH PROGRAMS",
-      to: "https://naturalfocus.health/myofunctional-growth/",
+      to: "/childrens-dentistry-airway",
       image: "https://naturalfocus.health/wp-content/uploads/2026/07/Black-Gradient-Technology-Fair-Billboard-2592-x-1500-px-1-2-scaled-1.webp"
     },
     {
       title: "Sleep & Airway Health",
       subtitle: "Comprehensive Airway Imaging \u2022 Home Sleep Studies \u2022 Non-Invasive Oral Appliances",
       button: "SLEEP CARE",
-      to: "https://naturalfocus.health/sleep-airway/",
+      to: "/sleep-tmj",
       image: "https://naturalfocus.health/wp-content/uploads/2026/09/pexels-photo-7622515-7622515-scaled.jpg"
     },
     {
       title: "TMJ Function & Orofacial Pain",
       subtitle: "Muscle-Based Support \u2022 Jaw Comfort \u2022 A Bridge to Long-Term Care",
       button: "TMJ RELIEF",
-      to: "https://naturalfocus.health/tmj-orofacial-function/",
+      to: "/tmj-jaw-muscle-recovery",
       image: "https://naturalfocus.health/wp-content/uploads/2026/09/tmj.png"
     }
   ].map((item, idx) => <ScrollPopCard
@@ -394,6 +422,7 @@ const HomePage = () => {
     src={item.image}
     alt={item.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
   />
@@ -428,12 +457,13 @@ const HomePage = () => {
         <section
     ref={pillar3Ref}
     style={isDesktopSticky ? { top: stickyTops[2] } : void 0}
-    className="md:sticky z-[13] relative overflow-clip bg-[#FAF7EF] py-20 md:py-28 md:rounded-t-2xl md:shadow-[0_-22px_50px_rgba(14,60,44,0.2)]"
+    className="md:sticky z-[13] relative overflow-clip md:transform-gpu bg-[#FAF7EF] py-20 md:py-28 md:rounded-t-2xl md:shadow-[0_-22px_50px_rgba(14,60,44,0.2)]"
   >
           <img
     src={estheticsSanctuaryBg}
     alt=""
     aria-hidden="true"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
   />
@@ -503,6 +533,7 @@ const HomePage = () => {
     src={card.image}
     alt={card.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
   />
@@ -538,12 +569,13 @@ const HomePage = () => {
         <section
     ref={pillar4Ref}
     style={isDesktopSticky ? { top: stickyTops[3] } : void 0}
-    className="md:sticky z-[14] relative overflow-clip bg-[#FEFAE0] py-20 md:py-28 md:rounded-t-2xl md:shadow-[0_-22px_50px_rgba(14,60,44,0.2)]"
+    className="md:sticky z-[14] relative overflow-clip md:transform-gpu bg-[#FEFAE0] py-20 md:py-28 md:rounded-t-2xl md:shadow-[0_-22px_50px_rgba(14,60,44,0.2)]"
   >
           <img
     src={wellnessBotanicalBg}
     alt=""
     aria-hidden="true"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
   />
@@ -582,21 +614,21 @@ const HomePage = () => {
       title: "Functional Muscle & Core Strengthening",
       subtitle: "Posture Support \u2022 Core Strength \u2022 Improved Mobility",
       button: "MUSCLE WELLNESS",
-      to: "https://naturalfocus.health/body-strength-contour/",
+      to: "/body-toning-activation",
       image: "https://naturalfocus.health/wp-content/uploads/2026/06/NaturalFocus-EMSCULPT-0990.jpg"
     },
     {
       title: "Vitality & Recovery",
       subtitle: "NAD+ & Peptide Therapies \u2022 Systemic Energy Support \u2022 Healthy Biological Aging",
       button: "VITALITY",
-      to: "https://naturalfocus.health/wellness/",
+      to: "/esthetics-wellness",
       image: "https://naturalfocus.health/wp-content/uploads/2026/09/pexels-photo-16038187-16038187-scaled.jpg"
     },
     {
       title: "Metabolic & Composition Support",
       subtitle: "Advanced 3D Body Scanning \u2022 Biomarker Tracking \u2022 Personalized Wellness Planning",
       button: "LEARN MORE",
-      to: "https://naturalfocus.health/wellness/",
+      to: "/body-toning-activation",
       image: "https://naturalfocus.health/wp-content/uploads/2026/07/personscann-1665505628914.webp"
     }
   ].map((card, idx) => <ScrollPopCard
@@ -609,6 +641,7 @@ const HomePage = () => {
     src={card.image}
     alt={card.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
   />
@@ -641,13 +674,14 @@ const HomePage = () => {
     /* 8. Meet the People Behind Your Care — Overlaps Whole-Body Wellness & Resumes Smooth Scroll */
   }
         <section
-    className="relative z-[15] grid grid-cols-1 lg:grid-cols-2 items-stretch border-t border-b border-[#283618]/12 bg-[#FEFAE0] md:rounded-t-2xl md:shadow-[0_-22px_50px_rgba(14,60,44,0.22)] overflow-hidden"
+    className="relative z-[15] grid grid-cols-1 lg:grid-cols-2 items-stretch border-t border-b border-[#283618]/12 bg-[#FEFAE0] md:rounded-t-2xl md:shadow-[0_-22px_50px_rgba(14,60,44,0.22)] md:transform-gpu overflow-hidden"
   >
           <div className="bg-[#FEFAE0] flex items-center justify-center">
             <img
     src="https://naturalfocus.health/wp-content/uploads/2026/08/817-team-pic-vertical-1-scaled.png"
     alt="Meet the People Behind Your Care"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="block w-full h-auto"
   />
@@ -728,10 +762,10 @@ const HomePage = () => {
             </div>
           </div>
 
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="wait">
             <motion.div
     key={`${slideStart}-${cardsPerView}`}
-    initial={{ opacity: 0, x: slideDir * 24 }}
+    initial={hasSlid ? { opacity: 0, x: slideDir * 24 } : { opacity: 1, x: 0 }}
     animate={{ opacity: 1, x: 0 }}
     exit={{ opacity: 0, x: slideDir * -24 }}
     transition={{ duration: 0.48, ease: easeSanctuary }}
@@ -815,6 +849,7 @@ const HomePage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/06/NaturalFocus-CONSULT-9570.jpg"
     alt="Smile Naturally, Thrive Holistically"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="absolute inset-0 h-full w-full object-cover object-center"
   />
@@ -900,7 +935,7 @@ const HomePage = () => {
       image: "https://naturalfocus.health/wp-content/uploads/2026/06/NaturalFocus-MISC-9435-682x1024-1.jpg",
       imagePos: "object-top",
       button: "DISCOVER YOUR WELLNESS NEEDS",
-      to: "https://naturalfocus.health/quiz/"
+      to: "/contact"
     },
     {
       title: "Specials & Events",
@@ -919,6 +954,7 @@ const HomePage = () => {
     src={cta.image}
     alt={cta.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className={`h-full w-full object-cover ${cta.imagePos} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
   />

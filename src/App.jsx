@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useLayoutEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { RouterProvider, useRouter } from './components/RouterContext';
 import { SharedFooter, SharedHeader } from './components/SiteChrome';
@@ -39,6 +39,11 @@ const useIsomorphicLayoutEffect =
 
 const PageRouterView = () => {
   const { currentPath } = useRouter();
+  const [hasNavigated, setHasNavigated] = useState(false);
+
+  useEffect(() => {
+    setHasNavigated(true);
+  }, []);
 
   useIsomorphicLayoutEffect(() => {
     scrollPageTop();
@@ -93,12 +98,11 @@ const PageRouterView = () => {
       <main className="flex-1">
         <AnimatePresence
           mode="wait"
-          initial={false}
           onExitComplete={scrollPageTop}
         >
           <motion.div
             key={currentPath}
-            initial={{ opacity: 0 }}
+            initial={hasNavigated ? { opacity: 0 } : { opacity: 1 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}

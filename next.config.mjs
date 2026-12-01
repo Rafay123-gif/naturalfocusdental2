@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
   reactStrictMode: false,
   allowedDevOrigins: [
     'ais-dev-nyegtxmp6xsm22scqxtq4c-972208644546.asia-southeast1.run.app',

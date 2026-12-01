@@ -75,6 +75,8 @@ const OurStoryPage = () => {
     src={wellnessBotanicalBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-15"
   />
@@ -96,6 +98,7 @@ const OurStoryPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/06/download-2026-06-14T160530.991.png"
     alt="Yu Ting Wang DDS — Operating Owner, Founder of Natural Focus"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
   />
@@ -158,6 +161,7 @@ const OurStoryPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/08/817-team-pic-vertical-2-scaled.png"
     alt="The Natural Focus Team"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
   />
@@ -262,6 +266,7 @@ const OurStoryPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/06/NaturalFocus-GREETING-9532.jpg"
     alt="Warm welcome at Natural Focus Dental, Esthetics & Wellness"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
   />

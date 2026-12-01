@@ -147,6 +147,8 @@ const NewPatientJourneyPage = () => {
     src={biologicDentistryBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-12"
   />
@@ -194,6 +196,7 @@ const NewPatientJourneyPage = () => {
     src={wellnessBotanicalBg}
     alt="Established Patient Membership & Wellness Program at Natural Focus"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center"
   />

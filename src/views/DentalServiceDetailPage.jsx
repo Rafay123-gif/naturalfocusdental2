@@ -27,6 +27,7 @@ const ResilientPhoto = ({ src, alt, aspectClass = "aspect-[4/3]", className = ""
     src={src}
     alt={alt}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     onError={() => setFailed(true)}
     className={`h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03] ${className}`}
@@ -156,6 +157,8 @@ const DentalServiceDetailPage = ({ service }) => {
     src={biologicDentistryBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-14"
   />

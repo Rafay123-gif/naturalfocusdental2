@@ -18,41 +18,49 @@ const SLEEP_TILES = [
   {
     number: "01",
     title: "CBCT Airway & Sleep Screening",
+    to: "/contact",
     image: "https://naturalfocus.health/wp-content/uploads/2026/09/ChatGPT-Image-Sep-13-2026-02_37_12-PM.png"
   },
   {
     number: "02",
     title: "Home Sleep Screening & Sleep Studies",
+    to: "/contact",
     image: "https://naturalfocus.health/wp-content/uploads/2026/09/ChatGPT-Image-Sep-13-2026-02_38_49-PM.png"
   },
   {
     number: "03",
     title: "Pediatric Sleep & Breathing",
+    to: "/childrens-dentistry-airway",
     image: "https://naturalfocus.health/wp-content/uploads/2026/09/ChatGPT-Image-Sep-13-2026-02_40_19-PM.png"
   },
   {
     number: "04",
     title: "Snoring & Oral Appliance Therapy",
+    to: "/contact",
     image: "https://naturalfocus.health/wp-content/uploads/2026/09/ChatGPT-Image-Sep-13-2026-02_50_12-PM.png"
   },
   {
     number: "05",
     title: "Collaborative Breathing & Sleep Care",
+    to: "/contact",
     image: "https://naturalfocus.health/wp-content/uploads/2026/09/ChatGPT-Image-Sep-13-2026-02_46_59-PM.png"
   },
   {
     number: "06",
     title: "CPAP Support & Alternative Planning",
+    to: "/contact",
     image: "https://naturalfocus.health/wp-content/uploads/2026/06/facials-peels-white_200-1-e1781428736364.webp"
   },
   {
     number: "07",
     title: "Orafacial Pain & TMJ Support",
+    to: "/tmj-jaw-muscle-recovery",
     image: "https://naturalfocus.health/wp-content/uploads/2026/06/prp-hair-restoration-white_200-e1781429658626.webp"
   },
   {
     number: "08",
     title: "Functional Orthodontics",
+    to: "/childrens-dentistry-airway",
     image: "https://naturalfocus.health/wp-content/uploads/2026/06/prp-hair-restoration-white_200-e1781429658626.webp"
   }
 ];
@@ -130,6 +138,7 @@ const SleepTmjPage = () => {
     src={tile.image}
     alt={tile.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="relative z-10 max-h-24 w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-110"
   />
@@ -141,7 +150,7 @@ const SleepTmjPage = () => {
                   </h3>
                   <div className="mt-5 pt-2">
                     <AppLink
-    to="#"
+    to={tile.to}
     className="btn-sama-pulse"
   >
                       LEARN MORE
@@ -171,6 +180,7 @@ const SleepTmjPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/06/download-2026-06-14T164321.521.png"
     alt="Haley — Natural Focus Airway & Sleep Lead"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
   />
@@ -235,7 +245,7 @@ const SleepTmjPage = () => {
               </p>
               <div className="pt-2">
                 <AppLink
-    to="https://naturalfocus.health/tmj-orofacial-function/"
+    to="/tmj-jaw-muscle-recovery"
     className="btn-sama-pulse"
   >
                   EXPLORE OROFACIAL PAIN CARE
@@ -255,6 +265,7 @@ const SleepTmjPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/09/7-year-vision-board-4-1024x768.png"
     alt="More Than Just TMJ Evaluation"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
   />
@@ -272,6 +283,8 @@ const SleepTmjPage = () => {
     src={airwaySleepBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-15"
   />
@@ -293,6 +306,7 @@ const SleepTmjPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/09/pexels-photo-9788264-9788264-scaled.jpg"
     alt="Woman comfortably resting in bed, enjoying a peaceful morning under the covers."
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
   />
@@ -320,7 +334,7 @@ const SleepTmjPage = () => {
               </p>
               <div className="pt-2">
                 <AppLink
-    to="https://naturalfocus.health/sleep-airway/"
+    to="/contact"
     className="btn-sama-pulse"
   >
                   EXPLORE SLEEP &amp; AIRWAY CARE
@@ -339,6 +353,8 @@ const SleepTmjPage = () => {
     src={airwaySleepBg}
     alt=""
     aria-hidden="true"
+    loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-15"
   />
@@ -360,6 +376,7 @@ const SleepTmjPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/06/Yu-Ting-Wang-1-e1731346064568.jpg"
     alt="Yu Ting Wang, DDS — Operating Owner, Founder"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
   />
@@ -451,6 +468,7 @@ const SleepTmjPage = () => {
     src="https://naturalfocus.health/wp-content/uploads/2026/10/Image_20261001_123729_560-scaled.jpeg"
     alt="Sleep & TMJ Consultation Guidance at Natural Focus"
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
   />
@@ -478,7 +496,7 @@ const SleepTmjPage = () => {
       domain: "WELLNESS",
       title: "Products We Recommend",
       cta: "SHOP OUR FAVORITES",
-      to: "https://naturalfocus.health/treatment/",
+      to: "/technology-skincare-library",
       image: wellnessBotanicalBg
     },
     {
@@ -499,6 +517,7 @@ const SleepTmjPage = () => {
     src={card.image}
     alt={card.title}
     loading="lazy"
+    decoding="async"
     referrerPolicy="no-referrer"
     className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
   />
